@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { posts: CollectionEntry<'blog'>[]; title?: string; limit?: number }
+const { posts, title = '最新文章', limit = 5 } = Astro.props;
+const list = posts.slice(0, limit);
+---
+<section class="mx-auto max-w-6xl px-6 py-12 pb-20" id="articles">
+  <h2 class="section-title">{title}</h2>
+  <ul class="divide-y divide-white/[0.06] rounded-2xl border border-white/[0.06] bg-slate-900/20 backdrop-blur-sm">
+    {list.map((post) => (
+      <li>
+        <a href={`/blog/${post.slug}/`} class="group flex flex-col gap-3 px-6 py-5 transition hover:bg-white/[0.03] md:flex-row md:items-center md:justify-between">
+          <div class="min-w-[7rem] shrink-0">
+            <time class="text-xs text-slate-500" datetime={post.data.date.toISOString()}>
+              {post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
+            </time>
+          </div>
+          <div class="flex-1 md:px-4">
+            <h3 class="font-medium text-slate-100 transition group-hover:text-sky-300">{post.data.title}</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 md:justify-end">
+            {post.data.tags.slice(0, 3).map((t) => <span class="tag-pill text-sky-400/70">{t}</span>)}
+            {post.data.readingTime && <span class="text-xs text-slate-500">{post.data.readingTime} min read</span>}
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

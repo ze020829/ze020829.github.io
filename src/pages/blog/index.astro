@@ -1,0 +1,13 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ArticleList from '@/components/ArticleList.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<BaseLayout title="文章 — StarLab">
+  <div class="mx-auto max-w-6xl px-6 pt-12">
+    <h1 class="text-3xl font-bold">技术博客</h1>
+  </div>
+  <ArticleList posts={posts} title="全部文章" limit={50} />
+</BaseLayout>

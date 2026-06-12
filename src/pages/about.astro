@@ -1,0 +1,12 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import About from '@/components/About.astro';
+import { getCollection } from 'astro:content';
+import { fetchGitHubRepos, buildStats } from '@/lib/github';
+const repos = await fetchGitHubRepos();
+const posts = await getCollection('blog', ({ data }) => !data.draft);
+const stats = buildStats(repos, posts.length);
+---
+<BaseLayout title="关于我 — StarLab">
+  <About stats={stats} />
+</BaseLayout>

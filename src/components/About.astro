@@ -1,0 +1,36 @@
+---
+import type { SiteStats } from '@/lib/github';
+import { siteConfig } from '@/config/site';
+
+interface Props { stats: SiteStats }
+const { stats } = Astro.props;
+const items = [
+  { value: stats.projectCount + '+', label: '完成项目' },
+  { value: String(stats.repoCount), label: 'GitHub 仓库' },
+  { value: String(stats.articleCount), label: '技术博客' },
+  { value: stats.yearsExperience + ' 年+', label: '开发经验' },
+];
+---
+<section class="mx-auto max-w-6xl px-6 py-12" id="about">
+  <h2 class="section-title">关于我</h2>
+  <div class="glass-card flex flex-col gap-8 p-8 md:flex-row md:items-center md:p-10">
+    <div class="relative mx-auto shrink-0 md:mx-0">
+      <div class="absolute -inset-1 rounded-full bg-gradient-to-br from-sky-400/40 to-violet-500/40 blur-sm" />
+      <div class="relative flex h-32 w-32 items-center justify-center overflow-hidden rounded-full border-2 border-white/10 bg-gradient-to-br from-slate-800 to-slate-900 text-5xl">
+        👨‍💻
+      </div>
+    </div>
+    <div class="flex-1 text-center md:text-left">
+      <h3 class="mb-2 text-xl font-semibold text-slate-100">{siteConfig.author}</h3>
+      <p class="mb-8 text-sm leading-relaxed text-slate-400 md:text-base">{siteConfig.bio}</p>
+      <div class="grid grid-cols-2 gap-6 md:grid-cols-4">
+        {items.map((i) => (
+          <div class="text-center md:text-left">
+            <div class="text-3xl font-bold text-sky-400">{i.value}</div>
+            <div class="mt-1 text-xs text-slate-500">{i.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

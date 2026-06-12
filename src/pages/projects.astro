@@ -1,0 +1,13 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProjectGrid from '@/components/ProjectGrid.astro';
+import { fetchGitHubRepos } from '@/lib/github';
+const repos = await fetchGitHubRepos();
+---
+<BaseLayout title="项目 — StarLab">
+  <div class="mx-auto max-w-6xl px-6 pt-12">
+    <h1 class="text-3xl font-bold">全部项目</h1>
+    <p class="mt-2 text-slate-400">构建时自动从 GitHub 同步，按 Stars 排序</p>
+  </div>
+  <ProjectGrid repos={repos} title="GitHub 仓库" />
+</BaseLayout>

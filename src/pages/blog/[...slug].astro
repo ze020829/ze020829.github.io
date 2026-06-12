@@ -1,0 +1,19 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<BaseLayout title={`${post.data.title} — StarLab`} description={post.data.description}>
+  <article class="prose prose-invert mx-auto max-w-3xl px-6 py-12">
+    <header class="mb-8 not-prose">
+      <time class="text-sm text-slate-500" datetime={post.data.date.toISOString()}>{post.data.date.toLocaleDateString('zh-CN')}</time>
+      <h1 class="mt-2 text-3xl font-bold text-slate-100">{post.data.title}</h1>
+    </header>
+    <Content />
+  </article>
+</BaseLayout>

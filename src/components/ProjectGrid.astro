@@ -1,0 +1,19 @@
+---
+import type { GitHubRepo } from '@/lib/github';
+import ProjectCard from './ProjectCard.astro';
+interface Props { repos: GitHubRepo[]; title?: string; limit?: number }
+const { repos, title = '精选项目', limit } = Astro.props;
+const list = limit ? repos.slice(0, limit) : repos;
+---
+<section class="mx-auto max-w-6xl px-6 py-12" id="projects">
+  <div class="mb-8 flex items-end justify-between gap-4">
+    <h2 class="section-title mb-0">{title}</h2>
+  </div>
+  {list.length === 0 ? (
+    <p class="text-sm text-slate-500">构建时未能拉取 GitHub 仓库，请检查 GITHUB_TOKEN 配置。</p>
+  ) : (
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {list.map((repo) => <ProjectCard repo={repo} />)}
+    </div>
+  )}
+</section>
